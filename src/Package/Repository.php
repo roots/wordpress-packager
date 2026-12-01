@@ -18,7 +18,7 @@ class Repository extends ArrayRepository implements JsonSerializable
     /**
      * Repository constructor.
      *
-     * @param Package[] $packages
+     * @param ?Package[] $packages
      * @throws InvalidRepositoryException
      */
     public function __construct(array $packages = [])
