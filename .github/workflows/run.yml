@@ -69,6 +69,8 @@ jobs:
         with:
           client-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ vars.PACKAGE_PREFIX }}${{ matrix.release-type }}
 
       - uses: actions/checkout@v7
 
