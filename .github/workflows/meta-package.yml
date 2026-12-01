@@ -55,11 +55,11 @@ jobs:
         tag: ${{ fromJSON(needs.sync.outputs.tags-matrix) }}
     steps:
       - name: Generate token
-        uses: tibdex/github-app-token@v2
+        uses: actions/create-github-app-token@v3
         id: generate-token
         with:
-          app_id: ${{ secrets.BOT_APP_ID }}
-          private_key: ${{ secrets.BOT_PRIVATE_KEY }}
+          client-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
 
       - uses: actions/checkout@v7
         with:
@@ -82,5 +82,5 @@ jobs:
       - tags
     uses: ./.github/workflows/release.yml
     secrets: inherit
-    with: 
+    with:
       tags-matrix: ${{ needs.sync.outputs.tags-matrix }}

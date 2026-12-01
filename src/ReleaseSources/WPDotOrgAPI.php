@@ -51,7 +51,7 @@ class WPDotOrgAPI implements SourceInterface
         return $package;
     }
 
-    public function fetchUnstable(string $endpoint = null): void
+    public function fetchUnstable(?string $endpoint = null): void
     {
         $this->fetch(($endpoint ?? $this::ENDPOINT) . '?channel=beta');
     }
@@ -61,7 +61,7 @@ class WPDotOrgAPI implements SourceInterface
         return trim(file_get_contents($distUrl . '.sha1') ?: '');
     }
 
-    public function fetch(string $endpoint = null): self
+    public function fetch(?string $endpoint = null): self
     {
         $this->data = array_merge(
             $this->data,

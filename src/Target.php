@@ -39,7 +39,6 @@ class Target
     /**
      * Check target Git tag existence
      *
-     * @param Package $package
      * @return bool
      * @throws \CzProject\GitPhp\GitException
      */

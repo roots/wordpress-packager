@@ -26,7 +26,7 @@ use Symfony\Component\Filesystem\Filesystem;
     ->addOption('source', null, InputOption::VALUE_REQUIRED, 'Release source', 'WPDotOrgAPI')
     ->addOption('type', 't', InputOption::VALUE_REQUIRED, 'Release type', ReleaseType::Full->value)
     ->addOption('unstable', 'u', InputOption::VALUE_NONE, 'Includes unstable releases')
-    ->setCode(function (InputInterface $input, OutputInterface $output) {
+    ->setCode(function (InputInterface $input, OutputInterface $output): int {
         $output->writeln('Running WordPress Packager helper');
 
         $fs = new Filesystem();
@@ -65,5 +65,7 @@ use Symfony\Component\Filesystem\Filesystem;
             var_dump($e->getRunnerResult()->toText());
             throw $e;
         }
+
+        return 0;
     })
     ->run();
