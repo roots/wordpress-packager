@@ -91,7 +91,7 @@ class Package extends CompletePackage implements JsonSerializable
         return $this;
     }
 
-    public function withRequires(string $minPhpVersion = null): self
+    public function withRequires(?string $minPhpVersion = null): self
     {
         if (is_null($minPhpVersion)) {
             $minPhpVersion = self::getMinPhpVersion($this->getVersion());
