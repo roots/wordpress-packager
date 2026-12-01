@@ -34,7 +34,7 @@
         "lint:fix": "phpcbf"
     },
     "require": {
-        "php": "8.5",
+        "php": "8.6",
         "ext-json": "*",
         "composer/composer": "^2.11",
         "composer/semver": "^3.6",
@@ -54,7 +54,7 @@
     "config": {
         "sort-packages": true,
         "platform": {
-            "php": "8.5"
+            "php": "8.6"
         }
     }
 }
